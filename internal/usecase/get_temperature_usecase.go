@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"strings"
 )
 
 type ViaCepClient interface {
@@ -26,6 +27,9 @@ func NewGetTemperature(v ViaCepClient, w WeatherClient) *GetTemperature {
 var cepRegex = regexp.MustCompile(`^[0-9]{8}$`)
 
 func (u *GetTemperature) GetTemperatureByCEP(cep string) (c float64, f float64, k float64, err error, status int) {
+	cep = strings.TrimSpace(cep)
+	cep = strings.ReplaceAll(cep, "-", "")
+	fmt.Println("CEP:", cep)
 	if !cepRegex.MatchString(cep) {
 		return 0, 0, 0, errors.New("invalid zipcode"), 422
 	}

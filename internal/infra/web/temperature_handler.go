@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/gorilla/mux"
+	"github.com/go-chi/chi"
 
 	"github.com/tiago-kimura/temperature-by-zip-code/internal/usecase"
 )
@@ -24,8 +24,7 @@ type resp struct {
 }
 
 func (h *TemperatureHandler) GetWeather(w http.ResponseWriter, r *http.Request) {
-	vars := mux.Vars(r)
-	cep := vars["cep"]
+	cep := chi.URLParam(r, "cep")
 
 	c, f, k, err, code := h.usecase.GetTemperatureByCEP(cep)
 	if err != nil {

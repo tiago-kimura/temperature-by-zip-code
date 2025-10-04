@@ -1,10 +1,12 @@
 run:
-docker-compose up --build
-
+	docker-compose up --build
 
 test:
-go test ./... -v
-
+	go test ./... -v
 
 build:
-docker build -t go-cep-weather .
+	docker build -t go-cep-weather .
+
+clean:
+	docker-compose down -v
+	docker system prune -af
