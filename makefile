@@ -2,7 +2,7 @@ run:
 	docker-compose up --build
 
 test:
-	go test ./... -v
+	go test -v -race -cover ./...
 
 build:
 	docker build -t go-cep-weather .

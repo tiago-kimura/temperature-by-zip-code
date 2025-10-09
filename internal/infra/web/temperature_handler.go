@@ -10,11 +10,11 @@ import (
 )
 
 type TemperatureHandler struct {
-	usecase *usecase.GetTemperature
+	usecase usecase.GetTemperatureInterface
 }
 
-func NewTemperatureHandler(u *usecase.GetTemperature) *TemperatureHandler {
-	return &TemperatureHandler{usecase: u}
+func NewTemperatureHandler(u usecase.GetTemperatureInterface) TemperatureHandler {
+	return TemperatureHandler{usecase: u}
 }
 
 type resp struct {
@@ -26,7 +26,7 @@ type resp struct {
 func (h *TemperatureHandler) GetWeather(w http.ResponseWriter, r *http.Request) {
 	cep := chi.URLParam(r, "cep")
 
-	c, f, k, err, code := h.usecase.GetTemperatureByCEP(cep)
+	c, f, k, code, err := h.usecase.GetTemperatureByCEP(cep)
 	if err != nil {
 		w.WriteHeader(code)
 		json.NewEncoder(w).Encode(map[string]string{"message": err.Error()})
